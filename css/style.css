@@ -701,6 +701,10 @@ ul {
     border-bottom: 2px solid rgba(157, 92, 246, 0.45);
 }
 
+.meowdieval-cover {
+    border-bottom: 2px solid rgba(233, 182, 109, 0.45);
+}
+
 
 .game-info {
     padding: 1.8rem;
