@@ -46,7 +46,8 @@
         'games.spiretela.wishlist': 'Add it to your wishlist!',
         'games.meowdieval.genre': 'Simulation • Management • Cozy',
         'games.meowdieval.desc': '<strong>Meowdieval Tavern</strong> is a cozy pixel-art management game. Milo the kitten has inherited the old Crossroads Tavern, which is falling apart. With a crew of cats, seat the customers, take orders, chop, cook and serve before their patience runs out. Renovate and decorate the hall, discover secret recipes and send expeditions after rare ingredients.',
-        'games.meowdieval.privacy': 'Privacy policy',
+        'games.meowdieval.privacy': 'Privacy',
+        'games.meowdieval.terms': 'Terms',
         'games.meowdieval.android': 'Coming soon to Android',
         'games.foxxel.genre': 'Adventure • Puzzle',
         'games.foxxel.desc': '<strong>Foxxel Quest</strong> is a cute and challenging pixel-art puzzle game. Help Foxxel find a warm hood while solving 80 unique levels across 8 different settings, each introducing new mechanics that build up along the journey.',
@@ -66,6 +67,10 @@
         // ── Meowdieval Tavern: política de privacidade ──
         'privacy.title': 'Privacy policy — Meowdieval Tavern',
         'privacy.description': 'Privacy and refund policy for the game Meowdieval Tavern, by Shivary Game Studio.',
+
+        // ── Meowdieval Tavern: termos de uso ──
+        'terms.title': 'Terms of Service — Meowdieval Tavern',
+        'terms.description': 'Terms of Service for the game Meowdieval Tavern, by Shivary Game Studio.',
 
         // ── Meowdieval Tavern: excluir conta ──
         'delete.title': 'Delete account — Meowdieval Tavern',

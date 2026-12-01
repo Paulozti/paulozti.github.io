@@ -493,6 +493,12 @@ html:not([lang="en"]) [data-lang="en"] {
     background: rgba(124, 58, 237, 0.1);
 }
 
+/* Botões menores, para dois caberem lado a lado no card */
+.btn-compact {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+}
+
 .btn-full {
     width: 100%;
     justify-content: center;
