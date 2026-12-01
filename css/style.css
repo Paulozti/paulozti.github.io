@@ -146,6 +146,48 @@ ul {
     width: 100%;
 }
 
+/* Seletor de idioma */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.lang-switch {
+    display: inline-flex;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.lang-switch button {
+    background: none;
+    border: none;
+    padding: 0.35rem 0.7rem;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--clr-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.lang-switch button:hover {
+    color: var(--clr-text);
+}
+
+.lang-switch button.active {
+    background: rgba(124, 58, 237, 0.35);
+    color: #fff;
+}
+
+/* Blocos inteiros por idioma (páginas legais) */
+html[lang="en"] [data-lang="pt"],
+html:not([lang="en"]) [data-lang="en"] {
+    display: none !important;
+}
+
 /* Hamburger */
 .hamburger {
     display: none;
@@ -1042,6 +1084,22 @@ ul {
     color: var(--clr-text);
 }
 
+/* No celular, o link de voltar mostra só a seta */
+@media (max-width: 520px) {
+    .legal-back span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .legal-back i {
+        font-size: 1.1rem;
+    }
+}
+
 .legal {
     padding: 7rem 0 4rem;
 }
@@ -1063,27 +1121,6 @@ ul {
     max-width: 420px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--clr-border);
-}
-
-.legal-lang {
-    display: flex;
-    gap: 0.75rem;
-}
-
-.legal-lang-btn {
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.5rem 1.2rem;
-    border-radius: var(--radius);
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    color: var(--clr-muted);
-    transition: all var(--transition);
-}
-
-.legal-lang-btn:hover {
-    border-color: var(--clr-primary-l);
-    color: var(--clr-text);
-    background: rgba(124, 58, 237, 0.1);
 }
 
 .legal article {
@@ -1165,4 +1202,30 @@ ul {
     height: 1px;
     background: var(--clr-border);
     margin: 4rem 0;
+}
+
+.legal article a.legal-btn {
+    color: var(--clr-text);
+    text-decoration: none;
+}
+
+.legal-form-box {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    background: var(--clr-bg-card);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+}
+
+.legal-form-box h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.legal .form-error {
+    font-size: 0.85rem;
+    color: #f87171;
 }

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Shivary Game Studio — Criando experiências únicas no mundo dos games." />
+    <meta name="description" data-i18n-content="home.description" content="Shivary Game Studio — Criando experiências únicas no mundo dos games." />
     <title>Shivary Game Studio</title>
 
     <!-- Google Fonts -->
@@ -17,7 +17,8 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=2" />
+    <script src="js/i18n.js?v=2"></script>
 </head>
 
 <body>
@@ -34,16 +35,23 @@
                 <span class="logo-text" style="display:none;">SHIVARY</span>
             </a>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link">Início</a></li>
-                <li><a href="#about" class="nav-link">Sobre</a></li>
-                <li><a href="#games" class="nav-link">Jogos</a></li>
-                <li><a href="#contact" class="nav-link">Contato</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link" data-i18n="nav.home">Início</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav.about">Sobre</a></li>
+                    <li><a href="#games" class="nav-link" data-i18n="nav.games">Jogos</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contato</a></li>
+                </ul>
 
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-set-lang="pt" lang="pt-BR">PT</button>
+                    <button type="button" data-set-lang="en" lang="en">EN</button>
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -61,16 +69,16 @@
                 <img src="assets/logo-shivary.png" alt="Shivary Game Studio" class="hero-logo"
                     onerror="this.style.display='none';" />
             </div>
-            <p class="hero-tagline">Forjando mundos. Contando histórias.</p>
-            <p class="hero-sub">Estúdio independente dedicado a criar experiências únicas que ficam na memória.</p>
+            <p class="hero-tagline" data-i18n="hero.tagline">Forjando mundos. Contando histórias.</p>
+            <p class="hero-sub" data-i18n="hero.sub">Estúdio independente dedicado a criar experiências únicas que ficam na memória.</p>
             <div class="hero-cta">
-                <a href="#games" class="btn btn-primary">Ver Jogos</a>
-                <a href="#contact" class="btn btn-outline">Fale Conosco</a>
+                <a href="#games" class="btn btn-primary" data-i18n="hero.ctaGames">Ver Jogos</a>
+                <a href="#contact" class="btn btn-outline" data-i18n="hero.ctaContact">Fale Conosco</a>
             </div>
         </div>
 
         <div class="scroll-indicator">
-            <span>Role para baixo</span>
+            <span data-i18n="hero.scroll">Role para baixo</span>
             <div class="scroll-arrow"></div>
         </div>
     </section>
@@ -81,20 +89,20 @@
     <section class="section about" id="about">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Quem somos</span>
+                <span class="section-label" data-i18n="about.label">Quem somos</span>
                 <h2 class="section-title">Shivary Game Studio</h2>
                 <div class="title-line"></div>
             </div>
 
             <div class="about-grid">
                 <div class="about-text">
-                    <p>
+                    <p data-i18n="about.p1">
                         O <strong>Shivary Game Studio</strong> é um estúdio de desenvolvimento de jogos
                         independente focado em criar experiências envolventes e memoráveis. Acreditamos
                         que jogos são uma forma de arte poderosa, capaz de transportar jogadores para
                         mundos completamente novos.
                     </p>
-                    <p>
+                    <p data-i18n="about.p2">
                         Nossa equipe apaixonada trabalha para entregar jogos com narrativas ricas,
                         mecânicas inovadoras e visuais marcantes — sempre ouvindo e valorizando
                         a comunidade de jogadores.
@@ -104,7 +112,7 @@
                 <div class="about-stats">
                     <div class="stat-card">
                         <span class="stat-number">3+</span>
-                        <span class="stat-label">Jogos</span>
+                        <span class="stat-label" data-i18n="about.statGames">Jogos</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-number">100%</span>
@@ -112,7 +120,7 @@
                     </div>
                     <div class="stat-card">
                         <span class="stat-number">∞</span>
-                        <span class="stat-label">Paixão</span>
+                        <span class="stat-label" data-i18n="about.statPassion">Paixão</span>
                     </div>
                 </div>
             </div>
@@ -125,8 +133,8 @@
     <section class="section games" id="games">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Nossos títulos</span>
-                <h2 class="section-title">Jogos</h2>
+                <span class="section-label" data-i18n="games.label">Nossos títulos</span>
+                <h2 class="section-title" data-i18n="games.title">Jogos</h2>
                 <div class="title-line"></div>
             </div>
 
@@ -134,7 +142,7 @@
 
                 <!-- Card: Spiretela (EM BREVE) -->
                 <div class="game-card featured">
-                    <div class="game-badge">Em Breve</div>
+                    <div class="game-badge" data-i18n="games.soon">Em Breve</div>
 
                     <!-- Capa usando imagem real -->
                     <div class="game-cover spiretela-cover">
@@ -148,10 +156,10 @@
                         <!-- Gênero / tags -->
                         <p class="game-genre">
                             <i class="fas fa-tag"></i>
-                            Ação • Aventura • Roguelike
+                            <span data-i18n="games.spiretela.genre">Ação • Aventura • Roguelike</span>
                         </p>
 
-                        <p class="game-desc">
+                        <p class="game-desc" data-i18n="games.spiretela.desc">
                             <strong>Spiretela</strong> é um roguelike side-scroller em ritmo acelerado,
                             onde você precisa escalar uma torre misteriosa, enfrentar inimigos desafiadores
                             e descobrir a origem de uma instabilidade cósmica que ameaça o universo.
@@ -162,17 +170,17 @@
                             <!-- Link oficial da Steam -->
                             <a href="https://store.steampowered.com/app/4633190/Spiretela/" target="_blank"
                                 rel="noopener" class="btn btn-steam">
-                                <i class="fab fa-steam"></i> Ver na Steam
+                                <i class="fab fa-steam"></i> <span data-i18n="games.steam">Ver na Steam</span>
                             </a>
 
                             <!-- Atualizações do jogo (Steam News) -->
                             <a href="https://steamcommunity.com/app/4633190/allnews/" target="_blank" rel="noopener"
                                 class="btn btn-outline-small">
-                                <i class="fas fa-newspaper"></i> Atualizações
+                                <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
                             </a>
 
                             <span class="wishlist-hint">
-                                <i class="fas fa-heart"></i> Adicione à lista de desejos!
+                                <i class="fas fa-heart"></i> <span data-i18n="games.spiretela.wishlist">Adicione à lista de desejos!</span>
                             </span>
                         </div>
                     </div>
@@ -180,7 +188,7 @@
 
                 <!-- Card: Meowdieval Tavern (EM BREVE) -->
                 <div class="game-card">
-                    <div class="game-badge">Em Breve</div>
+                    <div class="game-badge" data-i18n="games.soon">Em Breve</div>
 
                     <!-- Capa usando imagem real -->
                     <div class="game-cover meowdieval-cover">
@@ -195,10 +203,10 @@
                         <!-- Gênero / tags -->
                         <p class="game-genre">
                             <i class="fas fa-tag"></i>
-                            Simulação • Gerenciamento • Cozy
+                            <span data-i18n="games.meowdieval.genre">Simulação • Gerenciamento • Cozy</span>
                         </p>
 
-                        <p class="game-desc">
+                        <p class="game-desc" data-i18n="games.meowdieval.desc">
                             <strong>Meowdieval Tavern</strong> é um jogo aconchegante de gerenciamento em pixel art.
                             O gatinho Milo herdou a velha Taverna da Encruzilhada, que está caindo aos pedaços.
                             Com uma equipe de gatos, acomode os clientes, anote os pedidos, corte, cozinhe e sirva
@@ -209,11 +217,11 @@
                         <div class="game-actions">
                             <!-- Política de privacidade (exigida pela Google Play) -->
                             <a href="meowdieval-tavern/privacidade.html" class="btn btn-outline-small">
-                                <i class="fas fa-shield-halved"></i> Política de privacidade
+                                <i class="fas fa-shield-halved"></i> <span data-i18n="games.meowdieval.privacy">Política de privacidade</span>
                             </a>
 
                             <span class="wishlist-hint">
-                                <i class="fab fa-android"></i> Em breve para Android
+                                <i class="fab fa-android"></i> <span data-i18n="games.meowdieval.android">Em breve para Android</span>
                             </span>
                         </div>
                     </div>
@@ -221,7 +229,7 @@
 
                 <!-- Card: Foxxel Quest -->
                 <div class="game-card">
-                    <div class="game-badge published">Publicado</div>
+                    <div class="game-badge published" data-i18n="games.published">Publicado</div>
 
                     <!-- Capa usando imagem real -->
                     <div class="game-cover foxxel-cover">
@@ -236,10 +244,10 @@
                         <!-- Gênero / tags: Aventura + Puzzle -->
                         <p class="game-genre">
                             <i class="fas fa-tag"></i>
-                            Aventura • Puzzle
+                            <span data-i18n="games.foxxel.genre">Aventura • Puzzle</span>
                         </p>
 
-                        <p class="game-desc">
+                        <p class="game-desc" data-i18n="games.foxxel.desc">
                             <strong>Foxxel Quest</strong> é um jogo de quebra‑cabeças em pixel art, fofo e desafiador.
                             Ajude Foxxel a encontrar um capuz quentinho enquanto resolve 80 fases únicas em 8 cenários
                             diferentes, cada um apresentando novas mecânicas que se acumulam ao longo da jornada.
@@ -249,13 +257,13 @@
                             <!-- Link oficial da Steam -->
                             <a href="https://store.steampowered.com/app/3582540/Foxxel_Quest__A_Puzzle_Adventure/"
                                 target="_blank" rel="noopener" class="btn btn-steam">
-                                <i class="fab fa-steam"></i> Ver na Steam
+                                <i class="fab fa-steam"></i> <span data-i18n="games.steam">Ver na Steam</span>
                             </a>
 
                             <!-- Atualizações do jogo (Steam News) -->
                             <a href="https://steamcommunity.com/app/3582540/allnews/" target="_blank" rel="noopener"
                                 class="btn btn-outline-small">
-                                <i class="fas fa-newspaper"></i> Atualizações
+                                <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
                             </a>
                         </div>
                     </div>
@@ -271,14 +279,14 @@
     <section class="section contact" id="contact">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Fale com a gente</span>
-                <h2 class="section-title">Contato</h2>
+                <span class="section-label" data-i18n="contact.label">Fale com a gente</span>
+                <h2 class="section-title" data-i18n="contact.title">Contato</h2>
                 <div class="title-line"></div>
             </div>
 
             <div class="contact-grid">
                 <div class="contact-info">
-                    <p class="contact-intro">
+                    <p class="contact-intro" data-i18n="contact.intro">
                         Tem uma dúvida, sugestão ou quer colaborar com o estúdio?
                         Entre em contato — adoramos ouvir a comunidade!
                     </p>
@@ -303,22 +311,22 @@
 
                 <form class="contact-form" id="contactForm">
                     <div class="form-group">
-                        <label for="name">Nome</label>
-                        <input type="text" id="name" name="name" placeholder="Seu nome" required />
+                        <label for="name" data-i18n="contact.name">Nome</label>
+                        <input type="text" id="name" name="name" placeholder="Seu nome" data-i18n-placeholder="contact.namePh" required />
                     </div>
                     <div class="form-group">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+                        <label for="email" data-i18n="contact.email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" data-i18n-placeholder="contact.emailPh" required />
                     </div>
                     <div class="form-group">
-                        <label for="message">Mensagem</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Sua mensagem..."
+                        <label for="message" data-i18n="contact.message">Mensagem</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Sua mensagem..." data-i18n-placeholder="contact.messagePh"
                             required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary btn-full">
-                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        <i class="fas fa-paper-plane"></i> <span data-i18n="contact.send">Enviar Mensagem</span>
                     </button>
-                    <p class="form-note">
+                    <p class="form-note" data-i18n="contact.note">
                         * O formulário irá abrir seu cliente de e-mail padrão.<br />
                         Ou envie diretamente para <a
                             href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a>
@@ -338,22 +346,22 @@
                     <img src="assets/logo-shivary.png" alt="Shivary" class="footer-logo"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                     <span class="footer-logo-text" style="display:none;">SHIVARY</span>
-                    <p>Forjando mundos. Contando histórias.</p>
+                    <p data-i18n="footer.tagline">Forjando mundos. Contando histórias.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="#home">Início</a>
-                    <a href="#about">Sobre</a>
-                    <a href="#games">Jogos</a>
-                    <a href="#contact">Contato</a>
+                    <a href="#home" data-i18n="nav.home">Início</a>
+                    <a href="#about" data-i18n="nav.about">Sobre</a>
+                    <a href="#games" data-i18n="nav.games">Jogos</a>
+                    <a href="#contact" data-i18n="nav.contact">Contato</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <span id="year"></span> Shivary Game Studio. Todos os direitos reservados.</p>
+                <p>&copy; <span id="year"></span> Shivary Game Studio. <span data-i18n="common.rights">Todos os direitos reservados.</span></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=2"></script>
 </body>
 
 </html>

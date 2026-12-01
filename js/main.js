@@ -96,9 +96,14 @@ if (form) {
         e.preventDefault();
         const name = encodeURIComponent(form.name.value.trim());
         const message = encodeURIComponent(form.message.value.trim());
-        const subject = encodeURIComponent(`Contato via site — ${form.name.value.trim()}`);
-        const body = encodeURIComponent(
-            `Olá, Shivary!\n\nMeu nome é ${form.name.value.trim()}.\n\n${form.message.value.trim()}\n\nE-mail de resposta: ${form.email.value.trim()}`
+        const n = form.name.value.trim();
+        const m = form.message.value.trim();
+        const replyTo = form.email.value.trim();
+        const en = window.ShivaryI18n && window.ShivaryI18n.lang === 'en';
+        const subject = encodeURIComponent(en ? `Contact from website — ${n}` : `Contato via site — ${n}`);
+        const body = encodeURIComponent(en
+            ? `Hi, Shivary!\n\nMy name is ${n}.\n\n${m}\n\nReply-to email: ${replyTo}`
+            : `Olá, Shivary!\n\nMeu nome é ${n}.\n\n${m}\n\nE-mail de resposta: ${replyTo}`
         );
         window.location.href = `mailto:contact@shivarygamestudio.com?subject=${subject}&body=${body}`;
     });

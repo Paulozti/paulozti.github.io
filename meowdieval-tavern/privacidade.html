@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Política de privacidade e de reembolso do jogo Meowdieval Tavern, da Shivary Game Studio." />
-    <title>Política de privacidade — Meowdieval Tavern</title>
+    <meta name="description" data-i18n-content="privacy.description" content="Política de privacidade e de reembolso do jogo Meowdieval Tavern, da Shivary Game Studio." />
+    <title data-i18n="privacy.title">Política de privacidade — Meowdieval Tavern</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,8 @@
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/style.css?v=2" />
+    <script src="../js/i18n.js?v=2"></script>
 </head>
 
 <body class="legal-page">
@@ -24,9 +25,15 @@
             <a href="../index.html" class="nav-logo">
                 <span class="logo-text">SHIVARY</span>
             </a>
-            <a href="../index.html#games" class="legal-back">
-                <i class="fas fa-arrow-left"></i> Voltar ao site
-            </a>
+            <div class="nav-right">
+                <a href="../index.html#games" class="legal-back">
+                    <i class="fas fa-arrow-left"></i> <span data-i18n="common.backToSite">Voltar ao site</span>
+                </a>
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-set-lang="pt" lang="pt-BR">PT</button>
+                    <button type="button" data-set-lang="en" lang="en">EN</button>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -35,14 +42,10 @@
 
             <header class="legal-header">
                 <img src="../assets/capa-meowdieval-tavern.jpg" alt="Meowdieval Tavern" class="legal-cover" />
-                <div class="legal-lang">
-                    <a href="#pt" class="legal-lang-btn">Português</a>
-                    <a href="#en" class="legal-lang-btn">English</a>
-                </div>
             </header>
 
             <!-- ═══════════════ PORTUGUÊS ═══════════════ -->
-            <article id="pt" lang="pt-BR">
+            <article id="pt" lang="pt-BR" data-lang="pt">
                 <span class="section-label">Meowdieval Tavern</span>
                 <h1 class="legal-title">Política de privacidade</h1>
                 <p class="legal-meta">
@@ -137,11 +140,19 @@
 
                 <h2>10. Seus direitos e exclusão da conta</h2>
                 <p>
-                    Você pode pedir acesso, correção ou exclusão dos seus dados escrevendo para
-                    <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a>. Ao excluir a
+                    Você pode excluir a sua conta no próprio jogo, em <strong>Pausa → Privacidade → Excluir
+                    conta</strong>. Também pode pedir acesso, correção ou exclusão dos seus dados escrevendo para
+                    <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a>; pedidos de
+                    exclusão por e-mail precisam informar o motivo e só são atendidos depois de confirmarmos que
+                    foram feitos pelo dono da conta. Ao excluir a
                     conta, apagamos a conta, a cópia do progresso e os cristais; o registro das compras fica marcado
                     como de conta excluída, porque o registro fiscal das compras é mantido pelo Google. Desinstalar o
                     jogo ou limpar os dados dele apaga apenas o que está no aparelho.
+                </p>
+                <p>
+                    <a href="excluir-conta.html" class="btn btn-outline-small legal-btn">
+                        <i class="fas fa-user-xmark"></i> Como excluir a conta
+                    </a>
                 </p>
 
                 <h2>11. Mudanças</h2>
@@ -184,10 +195,8 @@
                 </ol>
             </article>
 
-            <hr class="legal-divider" />
-
             <!-- ═══════════════ ENGLISH ═══════════════ -->
-            <article id="en" lang="en">
+            <article id="en" lang="en" data-lang="en">
                 <span class="section-label">Meowdieval Tavern</span>
                 <h1 class="legal-title">Privacy policy</h1>
                 <p class="legal-meta">
@@ -276,11 +285,19 @@
 
                 <h2>10. Your rights and account deletion</h2>
                 <p>
-                    You can request access to, correction of or deletion of your data by writing to
-                    <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a>. When an account is
+                    You can delete your account in the game, under <strong>Pause → Privacy → Delete account</strong>.
+                    You can also request access to, correction of or deletion of your data by writing to
+                    <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a>; deletion requests by
+                    email must include the reason and are only carried out after we confirm they come from the account
+                    owner. When an account is
                     deleted, we delete the account, the progress copy and the gems; purchase records are marked as
                     belonging to a deleted account, since the tax record of purchases is kept by Google. Uninstalling
                     the game or clearing its data only removes what is on the device.
+                </p>
+                <p>
+                    <a href="excluir-conta.html" class="btn btn-outline-small legal-btn">
+                        <i class="fas fa-user-xmark"></i> How to delete your account
+                    </a>
                 </p>
 
                 <h2>11. Changes</h2>
@@ -327,7 +344,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; <span id="year"></span> Shivary Game Studio. Todos os direitos reservados.</p>
+                <p>&copy; <span id="year"></span> Shivary Game Studio. <span data-i18n="common.rights">Todos os direitos reservados.</span></p>
             </div>
         </div>
     </footer>
