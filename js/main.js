@@ -127,3 +127,55 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+// ═══════════════════════════════════════════
+// CARROSSEL DE JOGOS — setas + arrastar com o mouse
+// (no celular o deslize com o dedo é nativo)
+// ═══════════════════════════════════════════
+const track = document.getElementById('gamesTrack');
+if (track) {
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+
+    const step = () => {
+        const card = track.querySelector('.game-card');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return card ? card.offsetWidth + gap : track.clientWidth;
+    };
+
+    const updateButtons = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        prevBtn.disabled = track.scrollLeft <= 4;
+        nextBtn.disabled = track.scrollLeft >= max - 4;
+    };
+
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+
+    // Arrastar com o mouse
+    let startX = 0, startScroll = 0, moved = false, down = false;
+    track.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true; moved = false;
+        startX = e.clientX; startScroll = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('dragging'); }
+        if (moved) track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => {
+        if (!down) return;
+        down = false;
+        if (!moved) return;
+        track.classList.remove('dragging');
+        // Encaixa no card mais próximo
+        const s = step();
+        track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: 'smooth' });
+    });
+    // Evita que soltar o mouse depois de arrastar abra um link
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+}

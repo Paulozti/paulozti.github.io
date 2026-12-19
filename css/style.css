@@ -633,10 +633,109 @@ html:not([lang="en"]) [data-lang="en"] {
     background: var(--clr-bg);
 }
 
+/* ── Carrossel de jogos: arraste para o lado ou use as setas ── */
+.games-carousel {
+    position: relative;
+}
+
 .games-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    --cards-visible: 3;
+    display: flex;
     gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 0.5rem;
+    overscroll-behavior-x: contain;
+    /* espaço para o card subir e para o brilho do hover não ser cortado */
+    padding: 1.5rem 0.5rem 3rem;
+    margin: -1.5rem -0.5rem -3rem;
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.games-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.games-grid.dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.games-grid.dragging a {
+    pointer-events: none;
+}
+
+.games-grid > .game-card {
+    flex: 0 0 calc((100% - (var(--cards-visible) - 1) * 2rem) / var(--cards-visible));
+    scroll-snap-align: start;
+}
+
+.games-grid img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 45%;
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--clr-border);
+    background: rgba(15, 15, 26, 0.9);
+    color: var(--clr-text);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transition: all var(--transition);
+}
+
+.carousel-btn:hover:not(:disabled) {
+    border-color: var(--clr-primary-l);
+    background: rgba(124, 58, 237, 0.35);
+}
+
+.carousel-btn:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carousel-btn.prev {
+    left: -22px;
+}
+
+.carousel-btn.next {
+    right: -22px;
+}
+
+@media (max-width: 1024px) {
+    .games-grid {
+        --cards-visible: 2;
+    }
+}
+
+@media (max-width: 680px) {
+    .games-grid {
+        --cards-visible: 1.15;
+        gap: 1.25rem;
+    }
+
+    .games-grid > .game-card {
+        flex-basis: calc((100% - 1.25rem * 0.15) / 1.15);
+    }
+
+    .carousel-btn {
+        display: none;
+    }
 }
 
 /* ── Game card base ── */
@@ -751,6 +850,10 @@ html:not([lang="en"]) [data-lang="en"] {
 
 .meowdieval-cover {
     border-bottom: 2px solid rgba(233, 182, 109, 0.45);
+}
+
+.guardians-cover {
+    border-bottom: 2px solid rgba(90, 150, 220, 0.45);
 }
 
 
@@ -906,7 +1009,8 @@ html:not([lang="en"]) [data-lang="en"] {
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     background: var(--clr-bg-card);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
@@ -924,7 +1028,8 @@ html:not([lang="en"]) [data-lang="en"] {
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
     outline: none;
     border-color: var(--clr-primary-l);
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
@@ -1122,6 +1227,19 @@ html:not([lang="en"]) [data-lang="en"] {
     margin-bottom: 3rem;
 }
 
+.legal-covers {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.legal-covers .legal-cover {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 380px;
+}
+
 .legal-cover {
     width: 100%;
     max-width: 420px;
@@ -1234,4 +1352,20 @@ html:not([lang="en"]) [data-lang="en"] {
 .legal .form-error {
     font-size: 0.85rem;
     color: #f87171;
+}
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--clr-muted) 50%),
+        linear-gradient(135deg, var(--clr-muted) 50%, transparent 50%);
+    background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+}
+
+.form-group select option {
+    background: var(--clr-bg-card);
+    color: var(--clr-text);
 }

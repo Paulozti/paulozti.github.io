@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" data-i18n-content="delete.description" content="Como excluir a sua conta e os seus dados do jogo Meowdieval Tavern, da Shivary Game Studio." />
-    <title data-i18n="delete.title">Excluir conta — Meowdieval Tavern</title>
+    <meta name="description" data-i18n-content="delete.description" content="Como excluir a sua conta e os seus dados dos jogos Meowdieval Tavern e Meowdieval Guardians, da Shivary Game Studio." />
+    <title data-i18n="delete.title">Excluir conta — Meowdieval Tavern e Meowdieval Guardians</title>
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png" />
@@ -18,8 +18,8 @@
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="../css/style.css?v=3" />
-    <script src="../js/i18n.js?v=3"></script>
+    <link rel="stylesheet" href="../css/style.css?v=4" />
+    <script src="../js/i18n.js?v=4"></script>
 </head>
 
 <body class="legal-page">
@@ -45,17 +45,21 @@
         <div class="container legal-container">
 
             <header class="legal-header">
-                <img src="../assets/capa-meowdieval-tavern.jpg" alt="Meowdieval Tavern" class="legal-cover" />
+                <div class="legal-covers">
+                    <img src="../assets/capa-meowdieval-tavern.jpg" alt="Meowdieval Tavern" class="legal-cover" />
+                    <img src="../assets/capa-meowdieval-guardians.jpg" alt="Meowdieval Guardians" class="legal-cover" />
+                </div>
             </header>
 
             <!-- ═══════════════ PORTUGUÊS ═══════════════ -->
             <article id="pt" lang="pt-BR" data-lang="pt">
-                <span class="section-label">Meowdieval Tavern · Shivary Game Studio</span>
+                <span class="section-label">Meowdieval Tavern · Meowdieval Guardians</span>
                 <h1 class="legal-title">Excluir conta e dados</h1>
 
                 <p>
-                    Esta página explica como excluir a sua conta do <strong>Meowdieval Tavern</strong>, desenvolvido
-                    pela <strong>Shivary Game Studio</strong>, e os dados ligados a ela.
+                    Esta página explica como excluir a sua conta do <strong>Meowdieval Tavern</strong> ou do
+                    <strong>Meowdieval Guardians</strong>, desenvolvidos pela <strong>Shivary Game Studio</strong>, e os
+                    dados ligados a ela. Onde o texto diz &ldquo;o jogo&rdquo;, vale para cada um deles.
                 </p>
 
                 <h2>Pelo jogo (recomendado)</h2>
@@ -63,7 +67,7 @@
                     É o caminho mais rápido e seguro: só quem está conectado na conta consegue excluí-la.
                 </p>
                 <ol>
-                    <li>Abra o Meowdieval Tavern e entre na sua conta (Play Games ou conta Google).</li>
+                    <li>Abra o jogo (Meowdieval Tavern ou Meowdieval Guardians) e entre na sua conta (Play Games ou conta Google).</li>
                     <li>Toque em <strong>Pausa</strong>.</li>
                     <li>Abra <strong>Privacidade</strong>.</li>
                     <li>Toque em <strong>Excluir conta</strong> e confirme.</li>
@@ -121,18 +125,19 @@
 
             <!-- ═══════════════ ENGLISH ═══════════════ -->
             <article id="en" lang="en" data-lang="en">
-                <span class="section-label">Meowdieval Tavern · Shivary Game Studio</span>
+                <span class="section-label">Meowdieval Tavern · Meowdieval Guardians</span>
                 <h1 class="legal-title">Delete account and data</h1>
 
                 <p>
-                    This page explains how to delete your <strong>Meowdieval Tavern</strong> account, developed by
-                    <strong>Shivary Game Studio</strong>, and the data linked to it.
+                    This page explains how to delete your <strong>Meowdieval Tavern</strong> or
+                    <strong>Meowdieval Guardians</strong> account, developed by <strong>Shivary Game Studio</strong>,
+                    and the data linked to it. Wherever the text says &ldquo;the game&rdquo;, it means each of them.
                 </p>
 
                 <h2>In the game (recommended)</h2>
                 <p>This is the fastest and safest way: only someone signed in to the account can delete it.</p>
                 <ol>
-                    <li>Open Meowdieval Tavern and sign in to your account (Play Games or Google account).</li>
+                    <li>Open the game (Meowdieval Tavern or Meowdieval Guardians) and sign in to your account (Play Games or Google account).</li>
                     <li>Tap <strong>Pause</strong>.</li>
                     <li>Open <strong>Privacy</strong>.</li>
                     <li>Tap <strong>Delete account</strong> and confirm.</li>
@@ -194,6 +199,14 @@
 
                 <form class="contact-form" id="deleteForm">
                     <div class="form-group">
+                        <label for="game" data-i18n="delete.game">Jogo</label>
+                        <select id="game" name="game">
+                            <option value="" data-i18n="delete.gameChoose">Escolha o jogo</option>
+                            <option value="Meowdieval Tavern">Meowdieval Tavern</option>
+                            <option value="Meowdieval Guardians">Meowdieval Guardians</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label for="accountEmail" data-i18n="delete.accountEmail">E-mail da conta Google</label>
                         <input type="email" id="accountEmail" name="accountEmail" placeholder="seu@email.com" data-i18n-placeholder="delete.accountEmailPh" />
                     </div>
@@ -246,11 +259,15 @@
             const playGames = f.playGamesName.value.trim();
             const reason = f.reason.value.trim();
             const order = f.orderNumber.value.trim();
+            const game = f.game.value;
             const error = document.getElementById('formError');
 
             const en = window.ShivaryI18n && window.ShivaryI18n.lang === 'en';
             let message = '';
-            if (!email && !playGames) {
+            if (!game) {
+                message = en ? 'Choose the game.' : 'Escolha o jogo.';
+                f.game.focus();
+            } else if (!email && !playGames) {
                 message = en ? 'Enter your account email or Play Games name.'
                     : 'Informe o e-mail da conta ou o nome no Play Games.';
                 f.accountEmail.focus();
@@ -265,10 +282,10 @@
             }
             error.hidden = true;
 
-            const subject = 'Exclusão de conta — Meowdieval Tavern';
+            const subject = 'Exclusão de conta — ' + game;
             const body =
-                'Peço a exclusão da minha conta do Meowdieval Tavern e dos dados ligados a ela.\n' +
-                'I request deletion of my Meowdieval Tavern account and its data.\n\n' +
+                'Peço a exclusão da minha conta do ' + game + ' e dos dados ligados a ela.\n' +
+                'I request deletion of my ' + game + ' account and its data.\n\n' +
                 'E-mail da conta / Account email: ' + (email || '-') + '\n' +
                 'Nome no Play Games / Play Games name: ' + (playGames || '-') + '\n' +
                 'Número de pedido / Order number: ' + (order || '-') + '\n\n' +

@@ -49,6 +49,10 @@
         'games.meowdieval.privacy': 'Privacy',
         'games.meowdieval.terms': 'Terms',
         'games.meowdieval.android': 'Coming soon to Android',
+        'games.guardians.genre': 'Tower Defense • RPG • Roguelite',
+        'games.guardians.desc': '<strong>Meowdieval Guardians</strong> is a Tower Defense game that blends strategy, RPG and roguelite elements in a charming medieval world. Gather feline heroes, level up their skills, strengthen your defenses and explore different regions. Face hordes of enemies and powerful bosses to protect the kingdom from the mysterious Mist of Oblivion!',
+        'games.prev': 'Previous games',
+        'games.next': 'Next games',
         'games.foxxel.genre': 'Adventure • Puzzle',
         'games.foxxel.desc': '<strong>Foxxel Quest</strong> is a cute and challenging pixel-art puzzle game. Help Foxxel find a warm hood while solving 80 unique levels across 8 different settings, each introducing new mechanics that build up along the journey.',
         'contact.label': 'Talk to us',
@@ -65,17 +69,19 @@
         'footer.tagline': 'Forging worlds. Telling stories.',
 
         // ── Meowdieval Tavern: política de privacidade ──
-        'privacy.title': 'Privacy policy — Meowdieval Tavern',
-        'privacy.description': 'Privacy and refund policy for the game Meowdieval Tavern, by Shivary Game Studio.',
+        'privacy.title': 'Privacy policy — Meowdieval Tavern and Meowdieval Guardians',
+        'privacy.description': 'Privacy and refund policy for the games Meowdieval Tavern and Meowdieval Guardians, by Shivary Game Studio.',
 
         // ── Meowdieval Tavern: termos de uso ──
-        'terms.title': 'Terms of Service — Meowdieval Tavern',
-        'terms.description': 'Terms of Service for the game Meowdieval Tavern, by Shivary Game Studio.',
+        'terms.title': 'Terms of Service — Meowdieval Tavern and Meowdieval Guardians',
+        'terms.description': 'Terms of Service for the games Meowdieval Tavern and Meowdieval Guardians, by Shivary Game Studio.',
 
         // ── Meowdieval Tavern: excluir conta ──
-        'delete.title': 'Delete account — Meowdieval Tavern',
-        'delete.description': 'How to delete your account and data from the game Meowdieval Tavern, by Shivary Game Studio.',
+        'delete.title': 'Delete account — Meowdieval Tavern and Meowdieval Guardians',
+        'delete.description': 'How to delete your account and data from the games Meowdieval Tavern and Meowdieval Guardians, by Shivary Game Studio.',
         'delete.back': 'Privacy policy',
+        'delete.game': 'Game',
+        'delete.gameChoose': 'Choose the game',
         'delete.formTitle': 'Request deletion by email',
         'delete.accountEmail': 'Google account email',
         'delete.accountEmailPh': 'you@email.com',
@@ -131,6 +137,8 @@
             translate(el, 'i18n', () => el.innerHTML, v => { el.innerHTML = v; }));
         document.querySelectorAll('[data-i18n-placeholder]').forEach(el =>
             translate(el, 'i18nPlaceholder', () => el.getAttribute('placeholder'), v => el.setAttribute('placeholder', v)));
+        document.querySelectorAll('[data-i18n-aria-label]').forEach(el =>
+            translate(el, 'i18nAriaLabel', () => el.getAttribute('aria-label'), v => el.setAttribute('aria-label', v)));
         document.querySelectorAll('[data-i18n-content]').forEach(el =>
             translate(el, 'i18nContent', () => el.getAttribute('content'), v => el.setAttribute('content', v)));
 

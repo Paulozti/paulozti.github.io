@@ -22,8 +22,8 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="css/style.css?v=3" />
-    <script src="js/i18n.js?v=3"></script>
+    <link rel="stylesheet" href="css/style.css?v=4" />
+    <script src="js/i18n.js?v=4"></script>
 </head>
 
 <body>
@@ -116,7 +116,7 @@
 
                 <div class="about-stats">
                     <div class="stat-card">
-                        <span class="stat-number">3+</span>
+                        <span class="stat-number">4+</span>
                         <span class="stat-label" data-i18n="about.statGames">Jogos</span>
                     </div>
                     <div class="stat-card">
@@ -143,142 +143,196 @@
                 <div class="title-line"></div>
             </div>
 
-            <div class="games-grid">
+            <div class="games-carousel">
+                <button type="button" class="carousel-btn prev" aria-label="Jogos anteriores" data-i18n-aria-label="games.prev" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
 
-                <!-- Card: Spiretela (EM BREVE) -->
-                <div class="game-card featured">
-                    <div class="game-badge" data-i18n="games.soon">Em Breve</div>
+                <div class="games-grid" id="gamesTrack">
 
-                    <!-- Capa usando imagem real -->
-                    <div class="game-cover spiretela-cover">
-                        <img src="assets/spiretela.jpg" alt="Spiretela" class="game-cover-img" />
-                        <div class="game-cover-gradient"></div>
-                    </div>
+                    <!-- Card: Spiretela (EM BREVE) -->
+                    <div class="game-card featured">
+                        <div class="game-badge" data-i18n="games.soon">Em Breve</div>
 
-                    <div class="game-info">
-                        <h3 class="game-title">Spiretela</h3>
+                        <!-- Capa usando imagem real -->
+                        <div class="game-cover spiretela-cover">
+                            <img src="assets/spiretela.jpg" alt="Spiretela" class="game-cover-img" />
+                            <div class="game-cover-gradient"></div>
+                        </div>
 
-                        <!-- Gênero / tags -->
-                        <p class="game-genre">
-                            <i class="fas fa-tag"></i>
-                            <span data-i18n="games.spiretela.genre">Ação • Aventura • Roguelike</span>
-                        </p>
+                        <div class="game-info">
+                            <h3 class="game-title">Spiretela</h3>
 
-                        <p class="game-desc" data-i18n="games.spiretela.desc">
-                            <strong>Spiretela</strong> é um roguelike side-scroller em ritmo acelerado,
-                            onde você precisa escalar uma torre misteriosa, enfrentar inimigos desafiadores
-                            e descobrir a origem de uma instabilidade cósmica que ameaça o universo.
-                            Suba andar após andar, colete armas, itens e upgrades para ir cada vez mais longe.
-                        </p>
+                            <!-- Gênero / tags -->
+                            <p class="game-genre">
+                                <i class="fas fa-tag"></i>
+                                <span data-i18n="games.spiretela.genre">Ação • Aventura • Roguelike</span>
+                            </p>
 
-                        <div class="game-actions">
-                            <!-- Link oficial da Steam -->
-                            <a href="https://store.steampowered.com/app/4633190/Spiretela/" target="_blank"
-                                rel="noopener" class="btn btn-steam">
-                                <i class="fab fa-steam"></i> <span data-i18n="games.steam">Ver na Steam</span>
-                            </a>
+                            <p class="game-desc" data-i18n="games.spiretela.desc">
+                                <strong>Spiretela</strong> é um roguelike side-scroller em ritmo acelerado,
+                                onde você precisa escalar uma torre misteriosa, enfrentar inimigos desafiadores
+                                e descobrir a origem de uma instabilidade cósmica que ameaça o universo.
+                                Suba andar após andar, colete armas, itens e upgrades para ir cada vez mais longe.
+                            </p>
 
-                            <!-- Atualizações do jogo (Steam News) -->
-                            <a href="https://steamcommunity.com/app/4633190/allnews/" target="_blank" rel="noopener"
-                                class="btn btn-outline-small">
-                                <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
-                            </a>
+                            <div class="game-actions">
+                                <!-- Link oficial da Steam -->
+                                <a href="https://store.steampowered.com/app/4633190/Spiretela/" target="_blank"
+                                    rel="noopener" class="btn btn-steam">
+                                    <i class="fab fa-steam"></i> <span data-i18n="games.steam">Ver na Steam</span>
+                                </a>
 
-                            <span class="wishlist-hint">
-                                <i class="fas fa-heart"></i> <span data-i18n="games.spiretela.wishlist">Adicione à lista de desejos!</span>
-                            </span>
+                                <!-- Atualizações do jogo (Steam News) -->
+                                <a href="https://steamcommunity.com/app/4633190/allnews/" target="_blank" rel="noopener"
+                                    class="btn btn-outline-small">
+                                    <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
+                                </a>
+
+                                <span class="wishlist-hint">
+                                    <i class="fas fa-heart"></i> <span data-i18n="games.spiretela.wishlist">Adicione à lista de desejos!</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Card: Meowdieval Tavern (EM BREVE) -->
-                <div class="game-card">
-                    <div class="game-badge" data-i18n="games.soon">Em Breve</div>
+                    <!-- Card: Meowdieval Tavern (EM BREVE) -->
+                    <div class="game-card">
+                        <div class="game-badge" data-i18n="games.soon">Em Breve</div>
 
-                    <!-- Capa usando imagem real -->
-                    <div class="game-cover meowdieval-cover">
-                        <img src="assets/capa-meowdieval-tavern.jpg" alt="Meowdieval Tavern"
-                            class="game-cover-img" />
-                        <div class="game-cover-gradient"></div>
-                    </div>
+                        <!-- Capa usando imagem real -->
+                        <div class="game-cover meowdieval-cover">
+                            <img src="assets/capa-meowdieval-tavern.jpg" alt="Meowdieval Tavern"
+                                class="game-cover-img" />
+                            <div class="game-cover-gradient"></div>
+                        </div>
 
-                    <div class="game-info">
-                        <h3 class="game-title">Meowdieval Tavern</h3>
+                        <div class="game-info">
+                            <h3 class="game-title">Meowdieval Tavern</h3>
 
-                        <!-- Gênero / tags -->
-                        <p class="game-genre">
-                            <i class="fas fa-tag"></i>
-                            <span data-i18n="games.meowdieval.genre">Simulação • Gerenciamento • Cozy</span>
-                        </p>
+                            <!-- Gênero / tags -->
+                            <p class="game-genre">
+                                <i class="fas fa-tag"></i>
+                                <span data-i18n="games.meowdieval.genre">Simulação • Gerenciamento • Cozy</span>
+                            </p>
 
-                        <p class="game-desc" data-i18n="games.meowdieval.desc">
-                            <strong>Meowdieval Tavern</strong> é um jogo aconchegante de gerenciamento em pixel art.
-                            O gatinho Milo herdou a velha Taverna da Encruzilhada, que está caindo aos pedaços.
-                            Com uma equipe de gatos, acomode os clientes, anote os pedidos, corte, cozinhe e sirva
-                            antes que a paciência acabe. Reforme e decore o salão, descubra receitas secretas e
-                            mande expedições atrás de ingredientes raros.
-                        </p>
+                            <p class="game-desc" data-i18n="games.meowdieval.desc">
+                                <strong>Meowdieval Tavern</strong> é um jogo aconchegante de gerenciamento em pixel art.
+                                O gatinho Milo herdou a velha Taverna da Encruzilhada, que está caindo aos pedaços.
+                                Com uma equipe de gatos, acomode os clientes, anote os pedidos, corte, cozinhe e sirva
+                                antes que a paciência acabe. Reforme e decore o salão, descubra receitas secretas e
+                                mande expedições atrás de ingredientes raros.
+                            </p>
 
-                        <div class="game-actions">
-                            <!-- Política de privacidade (exigida pela Google Play) -->
-                            <a href="meowdieval-tavern/privacidade.html" class="btn btn-outline-small btn-compact">
-                                <i class="fas fa-shield-halved"></i> <span data-i18n="games.meowdieval.privacy">Privacidade</span>
-                            </a>
+                            <div class="game-actions">
+                                <!-- Política de privacidade (exigida pela Google Play) -->
+                                <a href="meowdieval-tavern/privacidade.html" class="btn btn-outline-small btn-compact">
+                                    <i class="fas fa-shield-halved"></i> <span data-i18n="games.meowdieval.privacy">Privacidade</span>
+                                </a>
 
-                            <!-- Termos de uso -->
-                            <a href="meowdieval-tavern/termos.html" class="btn btn-outline-small btn-compact">
-                                <i class="fas fa-file-contract"></i> <span data-i18n="games.meowdieval.terms">Termos de uso</span>
-                            </a>
+                                <!-- Termos de uso -->
+                                <a href="meowdieval-tavern/termos.html" class="btn btn-outline-small btn-compact">
+                                    <i class="fas fa-file-contract"></i> <span data-i18n="games.meowdieval.terms">Termos de uso</span>
+                                </a>
 
-                            <span class="wishlist-hint">
-                                <i class="fab fa-android"></i> <span data-i18n="games.meowdieval.android">Em breve para Android</span>
-                            </span>
+                                <span class="wishlist-hint">
+                                    <i class="fab fa-android"></i> <span data-i18n="games.meowdieval.android">Em breve para Android</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Card: Foxxel Quest -->
-                <div class="game-card">
-                    <div class="game-badge published" data-i18n="games.published">Publicado</div>
+                    <!-- Card: Meowdieval Guardians (EM BREVE) -->
+                    <div class="game-card">
+                        <div class="game-badge" data-i18n="games.soon">Em Breve</div>
 
-                    <!-- Capa usando imagem real -->
-                    <div class="game-cover foxxel-cover">
-                        <img src="assets/capa-foxxel-quest.png" alt="Foxxel Quest - A Puzzle Adventure"
-                            class="game-cover-img" />
-                        <div class="game-cover-gradient"></div>
-                    </div>
+                        <!-- Capa usando imagem real -->
+                        <div class="game-cover guardians-cover">
+                            <img src="assets/capa-meowdieval-guardians.jpg" alt="Meowdieval Guardians"
+                                class="game-cover-img" />
+                            <div class="game-cover-gradient"></div>
+                        </div>
 
-                    <div class="game-info">
-                        <h3 class="game-title">Foxxel Quest - A Puzzle Adventure</h3>
+                        <div class="game-info">
+                            <h3 class="game-title">Meowdieval Guardians</h3>
 
-                        <!-- Gênero / tags: Aventura + Puzzle -->
-                        <p class="game-genre">
-                            <i class="fas fa-tag"></i>
-                            <span data-i18n="games.foxxel.genre">Aventura • Puzzle</span>
-                        </p>
+                            <!-- Gênero / tags -->
+                            <p class="game-genre">
+                                <i class="fas fa-tag"></i>
+                                <span data-i18n="games.guardians.genre">Tower Defense • RPG • Roguelite</span>
+                            </p>
 
-                        <p class="game-desc" data-i18n="games.foxxel.desc">
-                            <strong>Foxxel Quest</strong> é um jogo de quebra‑cabeças em pixel art, fofo e desafiador.
-                            Ajude Foxxel a encontrar um capuz quentinho enquanto resolve 80 fases únicas em 8 cenários
-                            diferentes, cada um apresentando novas mecânicas que se acumulam ao longo da jornada.
-                        </p>
+                            <p class="game-desc" data-i18n="games.guardians.desc">
+                                <strong>Meowdieval Guardians</strong> é um jogo de Tower Defense que combina estratégia,
+                                RPG e elementos roguelite em um encantador universo medieval. Reúna heróis felinos, evolua
+                                suas habilidades, fortaleça suas defesas e explore diferentes regiões. Enfrente hordas de
+                                inimigos e chefes poderosos para proteger o reino da misteriosa Névoa do Esquecimento!
+                            </p>
 
-                        <div class="game-actions">
-                            <!-- Link oficial da Steam -->
-                            <a href="https://store.steampowered.com/app/3582540/Foxxel_Quest__A_Puzzle_Adventure/"
-                                target="_blank" rel="noopener" class="btn btn-steam">
-                                <i class="fab fa-steam"></i> <span data-i18n="games.steam">Ver na Steam</span>
-                            </a>
+                            <div class="game-actions">
+                                <!-- Mesmas páginas legais do Meowdieval Tavern (valem para os dois jogos) -->
+                                <a href="meowdieval-tavern/privacidade.html" class="btn btn-outline-small btn-compact">
+                                    <i class="fas fa-shield-halved"></i> <span data-i18n="games.meowdieval.privacy">Privacidade</span>
+                                </a>
 
-                            <!-- Atualizações do jogo (Steam News) -->
-                            <a href="https://steamcommunity.com/app/3582540/allnews/" target="_blank" rel="noopener"
-                                class="btn btn-outline-small">
-                                <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
-                            </a>
+                                <a href="meowdieval-tavern/termos.html" class="btn btn-outline-small btn-compact">
+                                    <i class="fas fa-file-contract"></i> <span data-i18n="games.meowdieval.terms">Termos de uso</span>
+                                </a>
+
+                                <span class="wishlist-hint">
+                                    <i class="fab fa-android"></i> <span data-i18n="games.meowdieval.android">Em breve para Android</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Card: Foxxel Quest -->
+                    <div class="game-card">
+                        <div class="game-badge published" data-i18n="games.published">Publicado</div>
+
+                        <!-- Capa usando imagem real -->
+                        <div class="game-cover foxxel-cover">
+                            <img src="assets/capa-foxxel-quest.png" alt="Foxxel Quest - A Puzzle Adventure"
+                                class="game-cover-img" />
+                            <div class="game-cover-gradient"></div>
+                        </div>
+
+                        <div class="game-info">
+                            <h3 class="game-title">Foxxel Quest - A Puzzle Adventure</h3>
+
+                            <!-- Gênero / tags: Aventura + Puzzle -->
+                            <p class="game-genre">
+                                <i class="fas fa-tag"></i>
+                                <span data-i18n="games.foxxel.genre">Aventura • Puzzle</span>
+                            </p>
+
+                            <p class="game-desc" data-i18n="games.foxxel.desc">
+                                <strong>Foxxel Quest</strong> é um jogo de quebra‑cabeças em pixel art, fofo e desafiador.
+                                Ajude Foxxel a encontrar um capuz quentinho enquanto resolve 80 fases únicas em 8 cenários
+                                diferentes, cada um apresentando novas mecânicas que se acumulam ao longo da jornada.
+                            </p>
+
+                            <div class="game-actions">
+                                <!-- Link oficial da Steam -->
+                                <a href="https://store.steampowered.com/app/3582540/Foxxel_Quest__A_Puzzle_Adventure/"
+                                    target="_blank" rel="noopener" class="btn btn-steam">
+                                    <i class="fab fa-steam"></i> <span data-i18n="games.steam">Ver na Steam</span>
+                                </a>
+
+                                <!-- Atualizações do jogo (Steam News) -->
+                                <a href="https://steamcommunity.com/app/3582540/allnews/" target="_blank" rel="noopener"
+                                    class="btn btn-outline-small">
+                                    <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
+                <button type="button" class="carousel-btn next" aria-label="Próximos jogos" data-i18n-aria-label="games.next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -371,7 +425,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
 </body>
 
 </html>
