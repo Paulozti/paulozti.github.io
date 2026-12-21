@@ -499,6 +499,16 @@ html:not([lang="en"]) [data-lang="en"] {
     font-size: 0.8rem;
 }
 
+/* Botão ainda indisponível (ex.: loja antes do lançamento) */
+.btn-disabled,
+.btn-disabled:hover {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-color: rgba(148, 163, 184, 0.3);
+    color: var(--clr-muted);
+    background: transparent;
+}
+
 .btn-full {
     width: 100%;
     justify-content: center;

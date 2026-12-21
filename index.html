@@ -22,8 +22,8 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="css/style.css?v=4" />
-    <script src="js/i18n.js?v=4"></script>
+    <link rel="stylesheet" href="css/style.css?v=5" />
+    <script src="js/i18n.js?v=5"></script>
 </head>
 
 <body>
@@ -321,9 +321,23 @@
 
                                 <!-- Atualizações do jogo (Steam News) -->
                                 <a href="https://steamcommunity.com/app/3582540/allnews/" target="_blank" rel="noopener"
-                                    class="btn btn-outline-small">
+                                    class="btn btn-outline-small btn-compact">
                                     <i class="fas fa-newspaper"></i> <span data-i18n="games.updates">Atualizações</span>
                                 </a>
+
+                                <!-- Versão para celular (Google Play) -->
+                                <a href="foxxel-quest/privacidade.html" class="btn btn-outline-small btn-compact">
+                                    <i class="fas fa-shield-halved"></i> <span data-i18n="games.meowdieval.privacy">Privacidade</span>
+                                </a>
+
+                                <!-- Link da Play Store: ativar quando o jogo for publicado -->
+                                <span class="btn btn-outline-small btn-compact btn-disabled" aria-disabled="true">
+                                    <i class="fab fa-google-play"></i> Google Play
+                                </span>
+
+                                <span class="wishlist-hint">
+                                    <i class="fab fa-android"></i> <span data-i18n="games.foxxel.android">Em breve</span>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -425,7 +439,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=4"></script>
+    <script src="js/main.js?v=5"></script>
 </body>
 
 </html>

@@ -54,6 +54,7 @@
         'games.prev': 'Previous games',
         'games.next': 'Next games',
         'games.foxxel.genre': 'Adventure • Puzzle',
+        'games.foxxel.android': 'Coming soon',
         'games.foxxel.desc': '<strong>Foxxel Quest</strong> is a cute and challenging pixel-art puzzle game. Help Foxxel find a warm hood while solving 80 unique levels across 8 different settings, each introducing new mechanics that build up along the journey.',
         'contact.label': 'Talk to us',
         'contact.title': 'Contact',
@@ -71,6 +72,10 @@
         // ── Meowdieval Tavern: política de privacidade ──
         'privacy.title': 'Privacy policy — Meowdieval Tavern and Meowdieval Guardians',
         'privacy.description': 'Privacy and refund policy for the games Meowdieval Tavern and Meowdieval Guardians, by Shivary Game Studio.',
+
+        // ── Foxxel Quest (celular): política de privacidade ──
+        'foxxelPrivacy.title': 'Privacy policy — Foxxel Quest',
+        'foxxelPrivacy.description': 'Privacy policy for Foxxel Quest on mobile, by Shivary Game Studio.',
 
         // ── Meowdieval Tavern: termos de uso ──
         'terms.title': 'Terms of Service — Meowdieval Tavern and Meowdieval Guardians',
