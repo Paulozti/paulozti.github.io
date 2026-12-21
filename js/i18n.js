@@ -77,6 +77,10 @@
         'foxxelPrivacy.title': 'Privacy policy — Foxxel Quest',
         'foxxelPrivacy.description': 'Privacy policy for Foxxel Quest on mobile, by Shivary Game Studio.',
 
+        // ── Foxxel Quest (celular): termos de uso ──
+        'foxxelTerms.title': 'Terms of Service — Foxxel Quest',
+        'foxxelTerms.description': 'Terms of Service for Foxxel Quest on mobile, by Shivary Game Studio.',
+
         // ── Meowdieval Tavern: termos de uso ──
         'terms.title': 'Terms of Service — Meowdieval Tavern and Meowdieval Guardians',
         'terms.description': 'Terms of Service for the games Meowdieval Tavern and Meowdieval Guardians, by Shivary Game Studio.',
