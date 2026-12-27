@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <link rel="stylesheet" href="../css/style.css?v=6" />
-    <script src="../js/i18n.js?v=6"></script>
+    <script src="../js/i18n.js?v=7"></script>
 </head>
 
 <body class="legal-page">
@@ -116,12 +116,12 @@
                     </li>
                     <li>
                         as cópias dos relatos de bug que chegaram ao nosso e-mail, por até 12 meses. Para apagá-las
-                        antes, escreva para <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a> com o código da conta, que aparece em Pausa →
-                        Privacidade. Copie o código <strong>antes</strong> de excluir a conta;
+                        antes, escreva para <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a> com o ID do jogador, que aparece em Pausa →
+                        Privacidade. Copie o ID <strong>antes</strong> de excluir a conta;
                     </li>
                     <li>
                         os dados de uso (até 14 meses) e os relatórios de travamento (até 90 dias) já enviados ao
-                        Google, que não levam o seu nome, o seu e-mail nem o código da conta.
+                        Google, que não levam o seu nome, o seu e-mail nem o ID do jogador.
                     </li>
                 </ul>
 
@@ -196,12 +196,12 @@
                     </li>
                     <li>
                         copies of bug reports that reached our email, for up to 12 months. To have them deleted
-                        sooner, write to <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a> with your account code, shown in Pause → Privacy.
-                        Copy the code <strong>before</strong> deleting your account;
+                        sooner, write to <a href="mailto:contact@shivarygamestudio.com">contact@shivarygamestudio.com</a> with your player ID, shown in Pause → Privacy.
+                        Copy the ID <strong>before</strong> deleting your account;
                     </li>
                     <li>
                         usage data (up to 14 months) and crash reports (up to 90 days) already sent to Google, which do
-                        not include your name, email or account code.
+                        not include your name, email or player ID.
                     </li>
                 </ul>
 
@@ -233,6 +233,10 @@
                     <div class="form-group">
                         <label for="playGamesName" data-i18n="delete.playGames">Nome no Play Games (se entra por ele)</label>
                         <input type="text" id="playGamesName" name="playGamesName" placeholder="Ex.: Bigode_Ruivo" data-i18n-placeholder="delete.playGamesPh" />
+                    </div>
+                    <div class="form-group">
+                        <label for="playerId" data-i18n="delete.playerId">ID do jogador, se souber (Pausa → Privacidade)</label>
+                        <input type="text" id="playerId" name="playerId" placeholder="7K4P-2QXD" maxlength="40" />
                     </div>
                     <div class="form-group">
                         <label for="reason" data-i18n="delete.reason">Motivo do pedido</label>
@@ -277,6 +281,7 @@
             const f = e.target;
             const email = f.accountEmail.value.trim();
             const playGames = f.playGamesName.value.trim();
+            const playerId = f.playerId.value.trim();
             const reason = f.reason.value.trim();
             const order = f.orderNumber.value.trim();
             const game = f.game.value;
@@ -287,9 +292,9 @@
             if (!game) {
                 message = en ? 'Choose the game.' : 'Escolha o jogo.';
                 f.game.focus();
-            } else if (!email && !playGames) {
-                message = en ? 'Enter your account email or Play Games name.'
-                    : 'Informe o e-mail da conta ou o nome no Play Games.';
+            } else if (!email && !playGames && !playerId) {
+                message = en ? 'Enter your account email, Play Games name or player ID.'
+                    : 'Informe o e-mail da conta, o nome no Play Games ou o ID do jogador.';
                 f.accountEmail.focus();
             } else if (!reason) {
                 message = en ? 'Enter the reason for the request.' : 'Informe o motivo do pedido.';
@@ -308,6 +313,7 @@
                 'I request deletion of my ' + game + ' account and its data.\n\n' +
                 'E-mail da conta / Account email: ' + (email || '-') + '\n' +
                 'Nome no Play Games / Play Games name: ' + (playGames || '-') + '\n' +
+                'ID do jogador / Player ID: ' + (playerId || '-') + '\n' +
                 'Número de pedido / Order number: ' + (order || '-') + '\n\n' +
                 'Motivo / Reason:\n' + reason + '\n';
 

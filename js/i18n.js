@@ -94,6 +94,7 @@
         'delete.formTitle': 'Request deletion by email',
         'delete.accountEmail': 'Google account email',
         'delete.accountEmailPh': 'you@email.com',
+        'delete.playerId': 'Player ID, if you know it (Pause → Privacy)',
         'delete.playGames': 'Play Games name (if you sign in with it)',
         'delete.playGamesPh': 'e.g. Ginger_Whiskers',
         'delete.reason': 'Reason for the request',
